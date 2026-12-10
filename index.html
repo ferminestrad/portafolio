@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Foto es cultura · Fermín Estrada | Fotografía</title>
+  <meta name="description" content="Portafolio fotográfico de Fermín Estrada en Ciudad de México. Conciertos, retrato y fotografía urbana. Contacto para coberturas y acreditaciones.">
+  <script>
+    try {
+      if (localStorage.getItem("foto-es-cultura.tema") === "oscuro") {
+        document.documentElement.dataset.tema = "oscuro";
+      }
+    } catch { /* El selector también funciona sin almacenamiento local. */ }
+  </script>
+  <link rel="stylesheet" href="estilos.css?v=marco-3x2">
+  <script defer src="fotos.js"></script>
+  <script defer src="portafolio.js"></script>
+</head>
+<body>
+  <svg class="brand-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- La luminancia conserva la forma original de las letras y deja transparente el fondo negro. -->
+      <mask id="letras-marca" maskUnits="userSpaceOnUse" x="452" y="350" width="600" height="330" style="mask-type:luminance">
+        <image href="assets/foto-es-cultura.webp" width="2000" height="1000"/>
+      </mask>
+      <symbol id="marca" viewBox="452 350 1160 328">
+        <rect x="452" y="350" width="600" height="330" fill="currentColor" mask="url(#letras-marca)"/>
+        <circle cx="1448" cy="514" r="156" fill="#004aac"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="mast wrap">
+    <a class="brand" href="#inicio" aria-label="Foto es cultura, inicio"><svg class="logo" viewBox="452 350 1160 328" role="img" aria-label="Foto es cultura"><use href="#marca" x="452" y="350" width="1160" height="328"/></svg></a>
+    <nav aria-label="Principal"><a href="#archivo">Archivo</a><a href="#perfil">Sobre mí</a><a class="contact-link" href="#contacto">Contacto <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m4 7 8 6 8-6"/></svg></a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Modo oscuro" aria-pressed="false" title="Activar modo oscuro">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 14.1a8.2 8.2 0 0 1-10.2-10.2 8.3 8.3 0 1 0 10.2 10.2Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2m0-15.6-2 2M6.2 17.8l-2 2"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main id="contenido">
+    <section class="hero wrap" id="inicio" aria-labelledby="portada">
+      <h1 class="sr-only" id="portada">Foto es cultura · Portafolio de Fermín Estrada</h1>
+      <figure class="feature" aria-label="Fotografías destacadas">
+        <div class="film">
+          <div class="film-edge top" aria-hidden="true"><span>FOTO ES CULTURA · 406</span><i></i><span>35 MM</span></div>
+          <button type="button" class="feature-image" id="open-feature" aria-label="Ampliar fotografía destacada"><img id="featured-img" alt=""><span class="photo-label"><span class="photo-category" id="featured-category"></span><span class="photo-title" id="featured-name"></span></span><span class="expand-mark" aria-hidden="true">⛶</span></button>
+          <div class="film-edge bottom" aria-hidden="true"><i></i><span id="frame"></span><i></i></div>
+        </div>
+        <figcaption class="feature-caption">
+          <div class="slide-controls"><span class="counter" id="featured-counter" aria-live="polite"></span><button type="button" id="prev-feature" aria-label="Fotografía destacada anterior">‹</button><button type="button" id="next-feature" aria-label="Fotografía destacada siguiente">›</button></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="archive wrap" id="archivo" aria-label="Archivo fotográfico">
+      <div class="filters" role="group" aria-label="Filtrar fotografías">
+          <button type="button" data-filter="Todo" aria-pressed="true">Todo</button><button type="button" data-filter="Conciertos" aria-pressed="false">Conciertos</button><button type="button" data-filter="Foto fija" aria-pressed="false">Foto fija</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+    </section>
+    <section class="profile wrap" id="perfil" aria-labelledby="perfil-titulo"><div><p class="eyebrow"><span class="accent-rule"></span> SOBRE MÍ</p><h2 id="perfil-titulo">FERMIN ESTRADA<span>.</span></h2></div>
+      <div><p>Soy fotógrafo de conciertos en la Ciudad de México. Me gusta documentar la música en vivo, la cultura y el estilo de vida tanto en analógico como en dígital. He colaborado con promotoras, artistas y Sesiones La Nana (Una serie de conciertos con causa). Soy miembro en Departamento 406 una productora audivusual y dirección creativa.</p></div>
+    </section>
+    <section class="contact" id="contacto" aria-labelledby="contacto-titulo"><div class="wrap contact-inner"><div><p class="eyebrow"><span class="accent-rule"></span> CONTACTO</p><h2 id="contacto-titulo"><span>¿</span>TRABAJAMOS JUNTOS<span>?</span></h2><p>Cuéntame sobre tu proyecto.</p></div><div class="contact-actions"><a class="primary" href="mailto:estradabuendiafermin@gmail.com?subject=Consulta%20fotogr%C3%A1fica">Contáctame</a><span>estradabuendiafermin@gmail.com</span></div></div></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#inicio"><svg class="logo" viewBox="452 350 1160 328" role="img" aria-label="Foto es cultura"><use href="#marca" x="452" y="350" width="1160" height="328"/></svg></a><span>Fermin Estrada · Ciudad de México</span></footer>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <div class="viewer-inner"><div class="view-top"><span class="brand"><svg class="logo" viewBox="452 350 1160 328" role="img" aria-label="Foto es cultura"><use href="#marca" x="452" y="350" width="1160" height="328"/></svg></span><button type="button" id="close-view" aria-label="Cerrar fotografía">Cerrar <b aria-hidden="true">×</b></button></div>
+      <div class="view-stage"><img id="view-img" alt=""></div>
+      <div class="view-bottom"><div aria-live="polite"><span id="view-meta"></span><h2 id="view-title"></h2><p id="view-details" hidden></p></div><div class="slide-controls"><button type="button" id="prev-view" aria-label="Fotografía anterior">‹</button><button type="button" id="next-view" aria-label="Fotografía siguiente">›</button></div></div>
+    </div>
+  </dialog>
+</body>
+</html>
