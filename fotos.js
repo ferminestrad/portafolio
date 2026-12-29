@@ -10,7 +10,6 @@ const catalogo = [
   archivo: "abhir_2.jpg",
   titulo: "ABHIR",
   categoria: "Conciertos",
-  fecha: "Octubre de 2026",
   alt: "Abhir durante su presentación en vivo.",
   portada: 1
   },
@@ -18,7 +17,6 @@ const catalogo = [
   archivo: "abhir_3.jpg",
   titulo: "ABHIR",
   categoria: "Conciertos",
-  fecha: "Octubre de 2026",
   alt: "Abhir durante su presentación en vivo.",
   portada: 14
   },
