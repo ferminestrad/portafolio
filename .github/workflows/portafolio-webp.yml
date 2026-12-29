@@ -1,0 +1,73 @@
+name: Generar vistas WebP y publicar portafolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Instalar ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Preparar el sitio y generar vistas
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -R -- *.html *.css *.js assets fotos _site/
+          # Registrar solo originales presentes en este despliegue.
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          carpeta = Path("_site/fotos")
+          nombres = sorted(p.name for p in carpeta.iterdir() if p.is_file())
+          js = Path("_site/fotos.js")
+          js.write_text('"use strict";\nglobalThis.archivosDelSitio = new Set(' + json.dumps(nombres) + ');\n' + js.read_text())
+          PYTHON
+          cd _site
+          mkdir -p fotos/vistas
+          shopt -s nullglob nocaseglob
+          declare -A nombres=()
+          for foto in fotos/*.{jpg,jpeg,png,tif,tiff}; do
+            nombre=$(basename "$foto")
+            vista="fotos/vistas/${nombre%.*}.webp"
+            if [[ -n "${nombres[$vista]+x}" ]]; then
+              echo "Dos fotos generarían la misma vista: $vista"
+              exit 1
+            fi
+            nombres["$vista"]=1
+            convert "${foto}[0]" -auto-orient -colorspace sRGB -resize '864x864>' -strip -quality 85 "$vista"
+            echo "Generada $vista"
+          done
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

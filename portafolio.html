@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Portafolio de Fermín Estrada. Explora las fotografías de conciertos y foto fija.">
+  <title>Portafolio · Foto es cultura</title>
+  <link rel="icon" href="assets/iris.svg">
+  <link rel="preload" href="assets/editorial.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="fotos.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body class="portafolio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="index.html" aria-label="Foto es cultura, inicio">Foto es cultura</a>
+    <button type="button" id="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>
+      <span>Menú</span><span aria-hidden="true">Cerrar</span><i aria-hidden="true"></i>
+    </button>
+    <nav id="menu" aria-label="Principal">
+      <div class="menu-links">
+        <a href="index.html">Inicio</a>
+        <a href="portafolio.html" aria-current="page">Portafolio</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap archive" id="contenido" tabindex="-1">
+    <header class="archive-top">
+      <h1>Portafolio</h1>
+      <div class="views" role="group" aria-label="Vista del portafolio" hidden>
+        <button type="button" data-layout="grid" aria-label="Cuadrícula" title="Cuadrícula" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path fill="currentColor" d="M2 2h8v8H2zm12 0h8v8h-8zM2 14h8v8H2zm12 0h8v8h-8z"/></svg></button>
+        <button type="button" data-layout="list" aria-label="Lista" title="Lista" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+    </header>
+    <div class="archive-tools">
+      <div class="filters" role="group" aria-label="Filtrar fotografías" hidden>
+        <button type="button" data-filter="Todo" aria-pressed="true">Todo</button>
+        <button type="button" data-filter="Conciertos" aria-pressed="false">Conciertos</button>
+        <button type="button" data-filter="Foto fija" aria-pressed="false">Foto fija</button>
+      </div>
+      <p id="filter-status" role="status"></p>
+    </div>
+    <ul class="gallery" id="gallery" aria-label="Fotografías del portafolio"></ul>
+    <noscript>
+      <p>Fotografías en tamaño completo</p>
+      <ul class="plain-list">
+        <li><a href="fotos/alizzz_2.jpg">Alizzz · Octubre de 2026</a></li>
+        <li><a href="fotos/rialg.jpg">Rial Guawanko</a></li>
+        <li><a href="fotos/lanana.jpg">Sesiones La Nana</a></li>
+        <li><a href="fotos/koko.jpg">Kokô Cecê</a></li>
+        <li><a href="fotos/choclock_3.jpg">Choclock</a></li>
+        <li><a href="fotos/dano.jpg">Dano</a></li>
+        <li><a href="fotos/craneo.jpg">Cráneo</a></li>
+        <li><a href="fotos/foyone.jpg">Foyone</a></li>
+        <li><a href="fotos/lndc.jpg">Las Ninyas del Corro</a></li>
+        <li><a href="fotos/tino_2.jpg">Tino el Pingüino</a></li>
+        <li><a href="fotos/jesseb.jpg">Jesse Baez</a></li>
+        <li><a href="fotos/alizzz_1.jpg">Alizzz · Primer plano</a></li>
+      </ul>
+    </noscript>
+  </main>
+  <footer class="site-footer wrap">
+    <span>© Fermín Estrada · Ciudad de México</span>
+    <a href="contacto.html">Contacto <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 20 20 4M6 4h14v14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <div class="viewer-content">
+      <div class="viewer-top">
+        <span id="view-meta"></span>
+        <button type="button" id="close-view" autofocus>Cerrar <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="viewer-stage">
+        <img id="view-img" alt="">
+      </div>
+      <div class="viewer-bottom">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="view-title"></h2>
+          <p id="view-details" hidden></p>
+        </div>
+        <div class="controls">
+          <button type="button" class="prev" id="prev-view" aria-label="Fotografía anterior"></button>
+          <span class="counter" id="view-counter" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" class="next" id="next-view" aria-label="Fotografía siguiente"></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
