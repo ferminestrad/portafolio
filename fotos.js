@@ -7,6 +7,22 @@
 // También se admiten artista, lugar, fecha y descripcion para la ficha ampliada.
 const catalogo = [
   {
+  archivo: "abhir_2.jpg",
+  titulo: "ABHIR",
+  categoria: "Conciertos",
+  fecha: "Octubre de 2026",
+  alt: "Abhir durante su presentación en vivo.",
+  portada: 1
+  },
+  {
+  archivo: "abhir_3.jpg",
+  titulo: "ABHIR",
+  categoria: "Conciertos",
+  fecha: "Octubre de 2026",
+  alt: "Abhir durante su presentación en vivo.",
+  portada: 14
+  },
+  {
     archivo: "abhir_2.jpg",
     titulo: "ABHIR",
     categoria: "Conciertos",
