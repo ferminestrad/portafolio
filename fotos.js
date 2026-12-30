@@ -152,6 +152,27 @@ const catalogo = [
     categoria: "Conciertos",
     alt: "El clavijero de un bajo en primer plano, con el músico desenfocado al fondo.",
     portada: 20
+  },
+  {
+    archivo: "cdo.jpg",
+    titulo: "CLUB DE ORQUÍDEAS",
+    categoria: "Conciertos",
+    alt: "Una banda con voz, guitarras y batería toca frente a una proyección de colores.",
+    portada: 21
+  },
+  {
+    archivo: "cdo2.jpg",
+    titulo: "CLUB DE ORQUÍDEAS",
+    categoria: "Conciertos",
+    alt: "Un bajista con gorra y chamarra azul toca junto a un guitarrista, un baterista y un tecladista.",
+    portada: 22
+  },
+  {
+    archivo: "pg.jpg",
+    titulo: "PERRITOS GENERICOS",
+    categoria: "Conciertos",
+    alt: "Un grupo sobre un escenario decorado con peluches, instrumentos y un letrero luminoso de La Nana.",
+    portada: 23
   }
 ];
 
