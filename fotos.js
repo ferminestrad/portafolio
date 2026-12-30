@@ -110,6 +110,48 @@ const catalogo = [
     categoria: "Conciertos",
     alt: "Alizzz de perfil, con gafas oscuras y una mano en el micrófono.",
     portada: 13
+  },
+  {
+    archivo: "arusal.jpg",
+    titulo: "ARUSAL",
+    categoria: "Conciertos",
+    alt: "Una cantante sentada frente al micrófono, acompañada por músicos entre proyecciones de colores.",
+    portada: 15
+  },
+  {
+    archivo: "aymaria.jpg",
+    titulo: "AYMARIA",
+    categoria: "Conciertos",
+    alt: "Un músico con audífonos toca una guitarra acústica bajo una luz roja.",
+    portada: 16
+  },
+  {
+    archivo: "eldv.jpg",
+    titulo: "EL DESIERTO DETRAS DE LA VENTANA",
+    categoria: "Conciertos",
+    alt: "Una banda toca frente a una proyección, con un letrero luminoso de La Nana al pie del escenario.",
+    portada: 17
+  },
+  {
+    archivo: "herbolaria.jpg",
+    titulo: "HERBOLARIA",
+    categoria: "Conciertos",
+    alt: "Una percusionista con boina y gafas toca los bongós junto a un bajista bajo luces verdes.",
+    portada: 18
+  },
+  {
+    archivo: "pit.jpg",
+    titulo: "PIT MORENO",
+    categoria: "Conciertos",
+    alt: "Una batería y un micrófono sobre el escenario, vistos entre las siluetas del público.",
+    portada: 19
+  },
+  {
+    archivo: "pit_2.jpg",
+    titulo: "PIT MORENO",
+    categoria: "Conciertos",
+    alt: "El clavijero de un bajo en primer plano, con el músico desenfocado al fondo.",
+    portada: 20
   }
 ];
 
